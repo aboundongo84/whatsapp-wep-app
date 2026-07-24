@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nana & Jus Sénégal</title>
+<style>
+  body { font-family: Arial; margin: 0; background: #f0fff4; color: #333; }
+  header { background: #16a34a; color: white; padding: 15px; text-align: center; }
+  h1 { margin: 0; font-size: 22px; }
+  h2 { color: #16a34a; font-size: 18px; margin-top: 20px; }
+  .container { padding: 15px; }
+  .produit { background: white; border-radius: 12px; padding: 15px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; align-items: center; }
+  .cercle { width: 40px; height: 40px; border-radius: 50%; display: inline-block; margin-right: 10px; flex-shrink: 0; }
+  .rouge { background: #dc2626; }
+  .jaune { background: #facc15; }
+  .blanc { background: #fff; border: 1px solid #ccc; }
+  .vert { background: #16a34a; }
+  .prix { font-size: 14px; color: #555; margin-top: 4px; }
+  select, input, textarea, button { width: 100%; padding: 12px; margin-top: 8px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; box-sizing: border-box; }
+  button { background: #16a34a; color: white; border: none; font-weight: bold; margin-top: 15px; }
+  button:hover { background: #15803d; }
+  label { font-weight: bold; margin-top: 10px; display: block; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🌿 Nana & Jus Sénégal</h1>
+  <p>Livraison depuis Thilogne</p>
+</header>
+
+<div class="container">
+  <h2>Nos Jus 100% Naturels</h2>
+  
+  <div class="produit">
+    <span class="cercle rouge"></span>
+    <div>
+      <b>BISSAP</b>
+      <div class="prix">1L: 1500F | 1.5L: 2000F | 10L: 12000F</div>
+    </div>
+  </div>
+
+  <div class="produit">
+    <span class="cercle jaune"></span>
+    <div>
+      <b>GINGEMBRE</b>
+      <div class="prix">1L: 1500F | 1.5L: 2000F | 10L: 12000F</div>
+    </div>
+  </div>
+
+  <div class="produit">
+    <span class="cercle blanc"></span>
+    <div>
+      <b>BOUYE</b>
+      <div class="prix">1L: 1500F | 1.5L: 2000F | 10L: 12000F</div>
+    </div>
+  </div>
+
+  <h2>Notre Nana</h2>
+  <div class="produit">
+    <span class="cercle vert"></span>
+    <div>
+      <b>NANA</b>
+      <div class="prix">1 Botte: 500F | Pack 3: 1200F</div>
+    </div>
+  </div>
+
+  <h2>Passer Commande</h2>
+  <form id="commandeForm">
+    <input type="text" id="nom" placeholder="Votre Nom" required>
+    <input type="tel" id="tel" placeholder="Votre Numéro WhatsApp" required>
+    
+    <label>Région de livraison:</label>
+    <select id="region" required>
+      <option value="">-- Choisir votre région --</option>
+      <option>Dakar</option>
+      <option>Saint-Louis</option>
+      <option>Matam</option>
+      <option>Touba</option>
+      <option>Thiès</option>
+      <option>Louga</option>
+      <option>Richard Toll</option>
+    </select>
+
+    <label>Détails de la commande:</label>
+    <textarea id="details" placeholder="Ex: 2 Bissap 1.5L, 1 Pack Nana" rows="3" required></textarea>
+    
+    <button type="submit">Commander sur WhatsApp</button>
+  </form>
+</div>
+
+<script>
+document.getElementById('commandeForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  let nom = document.getElementById('nom').value;
+  let tel = document.getElementById('tel').value;
+  let region = document.getElementById('region').value;
+  let details = document.getElementById('details').value;
+  
+  let message = `Nouvelle Commande 🌿%0A%0A` +
+                `Nom: ${nom}%0A` +
+                `Tel: ${tel}%0A` +
+                `Région: ${region}%0A` +
+                `Commande: ${details}`;
+  
+  // ⚠️ REMPLACE ICI PAR TON VRAI NUMÉRO WHATSAPP AVEC 221 DEVANT
+  let whatsapp = `https://wa.me/221774176472<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nana & Jus Sénégal</title>
+<style>
+  body { font-family: Arial; margin: 0; background: #f0fff4; color: #333; }
+  header { background: #16a34a; color: white; padding: 15px; text-align: center; }
+  h1 { margin: 0; font-size: 22px; }
+  h2 { color: #16a34a; font-size: 18px; margin-top: 20px; }
+  .container { padding: 15px; }
+  .produit { background: white; border-radius: 12px; padding: 15px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; align-items: center; }
+  .cercle { width: 40px; height: 40px; border-radius: 50%; display: inline-block; margin-right: 10px; flex-shrink: 0; }
+  .rouge { background: #dc2626; }
+  .jaune { background: #facc15; }
+  .blanc { background: #fff; border: 1px solid #ccc; }
+  .vert { background: #16a34a; }
+  .prix { font-size: 14px; color: #555; margin-top: 4px; }
+  select, input, textarea, button { width: 100%; padding: 12px; margin-top: 8px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; box-sizing: border-box; }
+  button { background: #16a34a; color: white; border: none; font-weight: bold; margin-top: 15px; }
+  button:hover { background: #15803d; }
+  label { font-weight: bold; margin-top: 10px; display: block; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🌿 Nana & Jus Sénégal</h1>
+  <p>Livraison depuis Thilogne</p>
+</header>
+
+<div class="container">
+  <h2>Nos Jus 100% Naturels</h2>
+  
+  <div class="produit">
+    <span class="cercle rouge"></span>
+    <div>
+      <b>BISSAP</b>
+      <div class="prix">1L: 1500F | 1.5L: 2000F | 10L: 12000F</div>
+    </div>
+  </div>
+
+  <div class="produit">
+    <span class="cercle jaune"></span>
+    <div>
+      <b>GINGEMBRE</b>
+      <div class="prix">1L: 1500F | 1.5L: 2000F | 10L: 12000F</div>
+    </div>
+  </div>
+
+  <div class="produit">
+    <span class="cercle blanc"></span>
+    <div>
+      <b>BOUYE</b>
+      <div class="prix">1L: 1500F | 1.5L: 2000F | 10L: 12000F</div>
+    </div>
+  </div>
+
+  <h2>Notre Nana</h2>
+  <div class="produit">
+    <span class="cercle vert"></span>
+    <div>
+      <b>NANA</b>
+      <div class="prix">1 Botte: 500F | Pack 3: 1200F</div>
+    </div>
+  </div>
+
+  <h2>Passer Commande</h2>
+  <form id="commandeForm">
+    <input type="text" id="nom" placeholder="Votre Nom" required>
+    <input type="tel" id="tel" placeholder="Votre Numéro WhatsApp" required>
+    
+    <label>Région de livraison:</label>
+    <select id="region" required>
+      <option value="">-- Choisir votre région --</option>
+      <option>Dakar</option>
+      <option>Saint-Louis</option>
+      <option>Matam</option>
+      <option>Touba</option>
+      <option>Thiès</option>
+      <option>Louga</option>
+      <option>Richard Toll</option>
+    </select>
+
+    <label>Détails de la commande:</label>
+    <textarea id="details" placeholder="Ex: 2 Bissap 1.5L, 1 Pack Nana" rows="3" required></textarea>
+    
+    <button type="submit">Commander sur WhatsApp</button>
+  </form>
+</div>
+
+<script>
+document.getElementById('commandeForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  let nom = document.getElementById('nom').value;
+  let tel = document.getElementById('tel').value;
+  let region = document.getElementById('region').value;
+  let details = document.getElementById('details').value;
+  
+  let message = `Nouvelle Commande 🌿%0A%0A` +
+                `Nom: ${nom}%0A` +
+                `Tel: ${tel}%0A` +
+                `Région: ${region}%0A` +
+                `Commande: ${details}`;
+  
+  // ⚠️ REMPLACE ICI PAR TON VRAI NUMÉRO WHATSAPP AVEC 221 DEVANT
+  let whatsapp = `https://wa.me/22177XXXXXXX?text=${message}`;
+  window.open(whatsapp, '_blank');
+});
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nana & Jus Sénégal</title>
+<style>
+  body { font-family: Arial; margin: 0; background: #f0fff4; color: #333; }
+  header { background: #16a34a; color: white; padding: 15px; text-align: center; }
+  h1 { margin: 0; font-size: 22px; }
+  h2 { color: #16a34a; font-size: 18px; margin-top: 20px; }
+  .container { padding: 15px; }
+  .produit { background: white; border-radius: 12px; padding: 15px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; align-items: center; }
+  .cercle { width: 40px; height: 40px; border-radius: 50%; display: inline-block; margin-right: 10px; flex-shrink: 0; }
+  .rouge { background: #dc2626; }
+  .jaune { background: #facc15; }
+  .blanc { background: #fff; border: 1px solid #ccc; }
+  .vert { background: #16a34a; }
+  .prix { font-size: 14px; color: #555; margin-top: 4px; }
+  select, input, textarea, button { width: 100%; padding: 12px; margin-top: 8px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; box-sizing: border-box; }
+  button { background: #16a34a; color: white; border: none; font-weight: bold; margin-top: 15px; }
+  button:hover { background: #15803d; }
+  label { font-weight: bold; margin-top: 10px; display: block; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🌿 Nana & Jus Sénégal</h1>
+  <p>Livraison depuis Thilogne</p>
+</header>
+
+<div class="container">
+  <h2>Nos Jus 100% Naturels</h2>
+  
+  <div class="produit">
+    <span class="cercle rouge"></span>
+    <div>
+      <b>BISSAP</b>
+      <div class="prix">1L: 1500F | 1.5L: 2000F | 10L: 12000F</div>
+    </div>
+  </div>
+
+  <div class="produit">
+    <span class="cercle jaune"></span>
+    <div>
+      <b>GINGEMBRE</b>
+      <div class="prix">1L: 1500F | 1.5L: 2000F | 10L: 12000F</div>
+    </div>
+  </div>
+
+  <div class="produit">
+    <span class="cercle blanc"></span>
+    <div>
+      <b>BOUYE</b>
+      <div class="prix">1L: 1500F | 1.5L: 2000F | 10L: 12000F</div>
+    </div>
+  </div>
+
+  <h2>Notre Nana</h2>
+  <div class="produit">
+    <span class="cercle vert"></span>
+    <div>
+      <b>NANA</b>
+      <div class="prix">1 Botte: 500F | Pack 3: 1200F</div>
+    </div>
+  </div>
+
+  <h2>Passer Commande</h2>
+  <form id="commandeForm">
+    <input type="text" id="nom" placeholder="Votre Nom" required>
+    <input type="tel" id="tel" placeholder="Votre Numéro WhatsApp" required>
+    
+    <label>Région de livraison:</label>
+    <select id="region" required>
+      <option value="">-- Choisir votre région --</option>
+      <option>Dakar</option>
+      <option>Saint-Louis</option>
+      <option>Matam</option>
+      <option>Touba</option>
+      <option>Thiès</option>
+      <option>Louga</option>
+      <option>Richard Toll</option>
+    </select>
+
+    <label>Détails de la commande:</label>
+    <textarea id="details" placeholder="Ex: 2 Bissap 1.5L, 1 Pack Nana" rows="3" required></textarea>
+    
+    <button type="submit">Commander sur WhatsApp</button>
+  </form>
+</div>
+
+<script>
+document.getElementById('commandeForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  let nom = document.getElementById('nom').value;
+  let tel = document.getElementById('tel').value;
+  let region = document.getElementById('region').value;
+  let details = document.getElementById('details').value;
+  
+  let message = `Nouvelle Commande 🌿%0A%0A` +
+                `Nom: ${nom}%0A` +
+                `Tel: ${tel}%0A` +
+                `Région: ${region}%0A` +
+                `Commande: ${details}`;
+  
+  // ⚠️ REMPLACE ICI PAR TON VRAI NUMÉRO WHATSAPP AVEC 221 DEVANT
+  let whatsapp = `https://wa.me/22177XXXXXXX?text=${message}`;
+  window.open(whatsapp, '_blank');
+});
+</script>
+</body>
+</html>?text=${message}`;
+  window.open(whatsapp, '_blank');
+});
+</script>
+</body>
+</html>
